@@ -99,17 +99,20 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     {{-- Structured data --}}
+    @php
+        $jsonLd = [
+            '@context'    => 'https://schema.org',
+            '@type'       => 'Organization',
+            'name'        => 'NooriSoft',
+            'url'         => url('/'),
+            'logo'        => asset('images/noorisoft-logo.png'),
+            'description' => __('meta.description'),
+            'address'     => ['@type' => 'PostalAddress', 'addressCountry' => 'AF'],
+            'sameAs'      => [],
+        ];
+    @endphp
     <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "NooriSoft",
-        "url": "{{ url('/') }}",
-        "logo": "{{ asset('images/noorisoft-logo.png') }}",
-        "description": "{{ __('meta.description') }}",
-        "address": { "@type": "PostalAddress", "addressCountry": "AF" },
-        "sameAs": []
-    }
+        {!! json_encode($jsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!}
     </script>
 
     <style>[x-cloak]{display:none!important}</style>
@@ -164,7 +167,7 @@
                         class="btn-ghost !py-2 !px-3"
                         :aria-expanded="open.toString()"
                         aria-haspopup="menu"
-                        :aria-label="'{{ __('lang.label') }}'">
+                        aria-label="{{ __('lang.label') }}">
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 3.3 2.7 14.7 0 18M12 3c-2.7 3.3-2.7 14.7 0 18"/></svg>
                         <span class="text-xs font-semibold uppercase tracking-wider">{{ $locale }}</span>
                         <svg class="h-3 w-3 opacity-60" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg>
@@ -190,7 +193,7 @@
                     type="button"
                     @click="toggleTheme()"
                     class="btn-ghost !py-2 !px-2.5"
-                    :aria-label="dark ? '{{ __('theme.light') }}' : '{{ __('theme.dark') }}'"
+                    :aria-label="dark ? @js(__('theme.light')) : @js(__('theme.dark'))"
                     :aria-pressed="dark.toString()"
                     title="{{ __('theme.toggle') }}">
                     <svg x-show="!dark" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -209,7 +212,7 @@
                     class="btn-ghost !p-2 md:hidden"
                     @click="menuOpen = true"
                     :aria-expanded="menuOpen.toString()"
-                    :aria-label="'{{ __('nav.menu') }}'">
+                    aria-label="{{ __('nav.menu') }}">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
                 </button>
             </div>
