@@ -200,8 +200,8 @@
                     class="block w-full"
                     loading="lazy"
                     decoding="async">
+                <figcaption class="border-t border-white/10 px-4 py-3 text-center text-xs text-ink-400">{{ __('hawala.gallery_caption_1') }}</figcaption>
             </figure>
-            <figcaption class="mt-3 text-center text-xs text-ink-500 dark:text-ink-400">{{ __('hawala.gallery_caption_1') }}</figcaption>
         </div>
     </section>
 

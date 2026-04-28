@@ -130,7 +130,7 @@
 
     {{-- Skip link for accessibility --}}
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-ink-900 focus:px-4 focus:py-2 focus:text-white">
-        Skip to content
+        {{ __('nav.skip') }}
     </a>
 
     {{-- ===================== HEADER / NAV ===================== --}}
