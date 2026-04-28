@@ -22,11 +22,27 @@
         font-feature-settings: "cv02", "cv03", "cv04", "ss01";
     }
 
-    /* Farsi/Pashto typography */
-    html[lang="fa"] body,
-    html[lang="ps"] body {
+    /* Farsi typography — Vazirmatn (modern, well-known Persian webfont) */
+    html[lang="fa"] body {
         @apply font-farsi;
         font-feature-settings: normal;
+        font-size: 0.96rem;
+        line-height: 1.85;
+    }
+
+    /* Pashto typography — Noto Naskh Arabic has full coverage of Pashto-specific
+       glyphs (ښ ږ ګ ړ څ ځ ډ ټ) which Vazirmatn does not. */
+    html[lang="ps"] body {
+        @apply font-pashto;
+        font-feature-settings: normal;
+        font-size: 1rem;
+        line-height: 1.95;
+    }
+
+    /* Numerals stay Latin in Persian/Pashto for consistency with currency / tech labels */
+    html[lang="fa"] body,
+    html[lang="ps"] body {
+        font-variant-numeric: lining-nums;
     }
 
     ::selection {

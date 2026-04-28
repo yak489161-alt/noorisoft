@@ -58,7 +58,8 @@ export default {
             fontFamily: {
                 sans: ['Inter', ...defaultTheme.fontFamily.sans],
                 display: ['"Plus Jakarta Sans"', 'Inter', ...defaultTheme.fontFamily.sans],
-                farsi: ['Vazirmatn', 'Inter', ...defaultTheme.fontFamily.sans],
+                farsi: ['Vazirmatn', '"Noto Naskh Arabic"', 'Tahoma', ...defaultTheme.fontFamily.sans],
+                pashto: ['"Noto Naskh Arabic"', 'Vazirmatn', 'Tahoma', ...defaultTheme.fontFamily.sans],
             },
             borderRadius: {
                 '4xl': '2rem',

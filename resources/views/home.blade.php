@@ -39,18 +39,27 @@
     $projects = [
         [
             'n' => 1,
-            'tone' => 'brand',   // accent color group for mini-mockup
-            'stack' => 'Laravel · Tailwind',
+            'slug'   => 'hawala-hub',
+            'tone'   => 'brand',
+            'stack'  => 'Laravel · Tailwind',
+            'state'  => 'live',          // clickable, real detail page
+            'kind'   => 'product',
         ],
         [
             'n' => 2,
-            'tone' => 'ink',
-            'stack' => 'Laravel',
+            'slug'   => 'business-website',
+            'tone'   => 'ink',
+            'stack'  => 'Laravel',
+            'state'  => 'soon',          // marked as Coming Soon
+            'kind'   => 'web',
         ],
         [
             'n' => 3,
-            'tone' => 'accent',
-            'stack' => 'Kotlin',
+            'slug'   => 'mobile-service-app',
+            'tone'   => 'accent',
+            'stack'  => 'Kotlin',
+            'state'  => 'live',
+            'kind'   => 'mobile',         // Android-only mobile app
         ],
     ];
 @endphp
@@ -81,7 +90,7 @@
     {{-- Fonts --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Vazirmatn:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     {{-- Set initial theme before paint to avoid FOUC --}}
     <script>
@@ -649,8 +658,17 @@
 
             <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-14 lg:grid-cols-3">
                 @foreach($projects as $p)
-                    @php $n = $p['n']; @endphp
-                    <article class="card flex flex-col overflow-hidden !p-0">
+                    @php
+                        $n           = $p['n'];
+                        $isSoon      = $p['state'] === 'soon';
+                        $linkable    = ! $isSoon;
+                        $detailUrl   = route('portfolio.show', $p['slug']);
+                        $articleTag  = $linkable ? 'a' : 'div';
+                        $articleAttr = $linkable
+                            ? 'href="'.$detailUrl.'"'
+                            : 'aria-disabled="true"';
+                    @endphp
+                    <{{ $articleTag }} {!! $articleAttr !!} class="group card flex flex-col overflow-hidden !p-0 {{ $linkable ? 'cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60' : 'cursor-default' }}">
                         {{-- Visual --}}
                         <div class="relative h-48 overflow-hidden rounded-t-3xl border-b border-ink-200/70 dark:border-white/10
                             {{ $p['tone'] === 'brand'  ? 'bg-gradient-to-br from-brand-500/15 via-brand-500/5 to-transparent'  : '' }}
@@ -718,6 +736,24 @@
                                     </div>
                                 </div>
                             @endif
+
+                            {{-- Coming Soon overlay --}}
+                            @if($isSoon)
+                                <div class="absolute inset-0 grid place-items-center bg-ink-950/55 backdrop-blur-[2px]">
+                                    <span class="inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-ink-900 shadow-soft dark:bg-ink-900/95 dark:text-white">
+                                        <span class="h-1.5 w-1.5 rounded-full bg-brand-500 animate-pulse"></span>
+                                        {{ __('portfolio.coming_soon') }}
+                                    </span>
+                                </div>
+                            @endif
+
+                            {{-- Android-only ribbon --}}
+                            @if($p['kind'] === 'mobile')
+                                <span class="absolute end-3 top-3 inline-flex items-center gap-1 rounded-full bg-ink-950/80 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
+                                    <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.7 6.6 5.5 4.9a.5.5 0 1 1 .9-.5l1.2 1.7a7.4 7.4 0 0 1 8.8 0L17.6 4.4a.5.5 0 1 1 .9.5l-1.2 1.7A6.5 6.5 0 0 1 20 12H4a6.5 6.5 0 0 1 2.7-5.4zM8 9.5A.75.75 0 1 0 8 8a.75.75 0 0 0 0 1.5zm8 0A.75.75 0 1 0 16 8a.75.75 0 0 0 0 1.5zM4 13h16v6.5a1.5 1.5 0 0 1-1.5 1.5h-1V22a1 1 0 1 1-2 0v-1H8.5V22a1 1 0 1 1-2 0v-1h-1A1.5 1.5 0 0 1 4 19.5z"/></svg>
+                                    {{ __('portfolio.android_only') }}
+                                </span>
+                            @endif
                         </div>
 
                         <div class="flex flex-1 flex-col p-6 sm:p-7">
@@ -725,15 +761,19 @@
                                 <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-300">{{ __("portfolio.$n.type") }}</span>
                                 <span class="rounded-full border border-ink-200/70 px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider text-ink-500 dark:border-white/10 dark:text-ink-400">{{ __("portfolio.$n.stack") }}</span>
                             </div>
-                            <h3 class="mt-2 text-lg font-semibold text-ink-900 dark:text-white">{{ __("portfolio.$n.title") }}</h3>
+                            <h3 class="mt-2 text-lg font-semibold text-ink-900 dark:text-white {{ $linkable ? 'group-hover:text-brand-600 dark:group-hover:text-brand-300 transition-colors' : '' }}">{{ __("portfolio.$n.title") }}</h3>
                             <p class="mt-2 text-sm leading-relaxed text-ink-600 dark:text-ink-300">{{ __("portfolio.$n.summary") }}</p>
 
-                            <a href="#contact" class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-ink-900 hover:text-brand-600 dark:text-white dark:hover:text-brand-300">
-                                {{ __('portfolio.view') }}
-                                <svg class="h-4 w-4 rtl-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                            </a>
+                            <div class="mt-5 flex items-center gap-1.5 text-sm font-semibold {{ $linkable ? 'text-ink-900 group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-300' : 'text-ink-400 dark:text-ink-500' }}">
+                                @if($isSoon)
+                                    {{ __('portfolio.coming_soon') }}
+                                @else
+                                    {{ __('portfolio.view_details') }}
+                                    <svg class="h-4 w-4 rtl-flip transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                                @endif
+                            </div>
                         </div>
-                    </article>
+                    </{{ $articleTag }}>
                 @endforeach
             </div>
         </div>
