@@ -1,3 +1,18 @@
+/* Estedad — open-source IRANSans-style typeface (modern, professional Persian).
+   Variable font (single 125 KB woff2 covering weights 100–900), self-served
+   via jsDelivr from the upstream Estedad GitHub release. font-display:swap
+   ensures Vazirmatn (loaded from Google Fonts) renders immediately while
+   Estedad downloads. */
+@font-face {
+    font-family: 'Estedad';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('https://cdn.jsdelivr.net/gh/aminabedi68/Estedad@master/fonts/webfonts/Estedad%5Bwght%5D.woff2') format('woff2-variations'),
+         url('https://cdn.jsdelivr.net/gh/aminabedi68/Estedad@master/fonts/webfonts/Estedad%5Bwght%5D.woff2') format('woff2');
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+0020-007F, U+00A0-00FF;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -22,19 +37,41 @@
         font-feature-settings: "cv02", "cv03", "cv04", "ss01";
     }
 
-    /* Farsi typography — Vazirmatn (modern, well-known Persian webfont) */
+    /* Farsi typography — Estedad (IRANSans-style) with Vazirmatn fallback.
+       Applied to body AND every typographic element (headings, buttons,
+       inputs, navigation, etc.) so the Persian face is used everywhere
+       instead of falling back to a Latin display face that has no Persian
+       glyphs. */
+    html[lang="fa"] body,
+    html[lang="fa"] h1, html[lang="fa"] h2, html[lang="fa"] h3,
+    html[lang="fa"] h4, html[lang="fa"] h5, html[lang="fa"] h6,
+    html[lang="fa"] button, html[lang="fa"] input,
+    html[lang="fa"] textarea, html[lang="fa"] select,
+    html[lang="fa"] .h-display, html[lang="fa"] .font-display,
+    html[lang="fa"] .font-sans {
+        font-family: 'Estedad', 'Vazirmatn', 'Noto Naskh Arabic', Tahoma,
+                     ui-sans-serif, system-ui, sans-serif;
+        font-feature-settings: "ss01", "ss03";
+    }
     html[lang="fa"] body {
-        @apply font-farsi;
-        font-feature-settings: normal;
         font-size: 0.96rem;
         line-height: 1.85;
     }
 
-    /* Pashto typography — Noto Naskh Arabic has full coverage of Pashto-specific
-       glyphs (ښ ږ ګ ړ څ ځ ډ ټ) which Vazirmatn does not. */
-    html[lang="ps"] body {
-        @apply font-pashto;
+    /* Pashto typography — Noto Naskh Arabic covers Pashto-specific
+       glyphs (ښ ږ ګ ړ څ ځ ډ ټ) which Vazirmatn/Estedad do not. */
+    html[lang="ps"] body,
+    html[lang="ps"] h1, html[lang="ps"] h2, html[lang="ps"] h3,
+    html[lang="ps"] h4, html[lang="ps"] h5, html[lang="ps"] h6,
+    html[lang="ps"] button, html[lang="ps"] input,
+    html[lang="ps"] textarea, html[lang="ps"] select,
+    html[lang="ps"] .h-display, html[lang="ps"] .font-display,
+    html[lang="ps"] .font-sans {
+        font-family: 'Noto Naskh Arabic', 'Estedad', 'Vazirmatn', Tahoma,
+                     ui-sans-serif, system-ui, sans-serif;
         font-feature-settings: normal;
+    }
+    html[lang="ps"] body {
         font-size: 1rem;
         line-height: 1.95;
     }
@@ -43,6 +80,13 @@
     html[lang="fa"] body,
     html[lang="ps"] body {
         font-variant-numeric: lining-nums;
+    }
+
+    /* Brand mark stays in LTR even on RTL pages so it always reads
+       "NooriSoft" (not "Soft Noori"). */
+    .brand-mark {
+        direction: ltr;
+        unicode-bidi: isolate;
     }
 
     ::selection {

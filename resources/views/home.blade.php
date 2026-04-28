@@ -90,7 +90,7 @@
     {{-- Fonts --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Vazirmatn:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     {{-- Set initial theme before paint to avoid FOUC --}}
     <script>
@@ -152,7 +152,7 @@
                         <circle cx="10" cy="4" r=".9" fill="currentColor" stroke="none" opacity=".7"/>
                     </svg>
                 </span>
-                <span class="flex items-baseline gap-1">
+                <span class="brand-mark inline-flex items-baseline">
                     <span class="font-display text-[17px] font-bold tracking-tight text-ink-900 dark:text-white">Noori</span><span class="font-display text-[17px] font-bold tracking-tight text-brand-500">Soft</span>
                 </span>
             </a>
@@ -247,7 +247,7 @@
             class="fixed inset-y-0 end-0 z-50 w-[85%] max-w-sm border-s border-ink-200 bg-white p-6 shadow-panel dark:border-white/10 dark:bg-ink-950 md:hidden"
             role="dialog" aria-modal="true">
             <div class="mb-6 flex items-center justify-between">
-                <span class="font-display text-lg font-bold">NooriSoft</span>
+                <span class="brand-mark font-display text-lg font-bold">NooriSoft</span>
                 <button type="button" class="btn-ghost !p-2" @click="menuOpen = false" aria-label="{{ __('nav.close') }}">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
                 </button>
@@ -863,7 +863,7 @@
                         <span class="grid h-9 w-9 place-items-center rounded-xl bg-ink-900 text-white dark:bg-white dark:text-ink-900" aria-hidden="true">
                             <svg viewBox="0 0 32 32" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 25 V7 L25 25 V7"/></svg>
                         </span>
-                        <span class="flex items-baseline gap-1">
+                        <span class="brand-mark inline-flex items-baseline">
                             <span class="font-display text-[17px] font-bold tracking-tight text-ink-900 dark:text-white">Noori</span><span class="font-display text-[17px] font-bold tracking-tight text-brand-500">Soft</span>
                         </span>
                     </a>
