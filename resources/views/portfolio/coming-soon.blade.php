@@ -13,23 +13,14 @@
 
             <div class="mx-auto mt-10 max-w-2xl text-center">
                 <span class="chip">
-                    @if($slug === 'mobile-service-app')
-                        <span class="h-1.5 w-1.5 rounded-full bg-accent-400"></span>
-                        {{ __('coming_soon.android_only') }}
-                    @else
-                        <span class="h-1.5 w-1.5 rounded-full bg-brand-500 animate-pulse"></span>
-                        {{ __('coming_soon.eyebrow') }}
-                    @endif
+                    <span class="h-1.5 w-1.5 rounded-full bg-brand-500 animate-pulse"></span>
+                    {{ __('coming_soon.eyebrow') }}
                 </span>
                 <h1 class="h-display mt-5 text-4xl sm:text-5xl text-balance">
                     {{ __("portfolio.$slug.title") }}
                 </h1>
                 <p class="mt-4 text-ink-600 dark:text-ink-300 text-pretty">
-                    @if($slug === 'mobile-service-app')
-                        {{ __('coming_soon.android_body') }}
-                    @else
-                        {{ __('coming_soon.body') }}
-                    @endif
+                    {{ __('coming_soon.body') }}
                 </p>
 
                 <div class="mt-8 flex justify-center gap-3">
